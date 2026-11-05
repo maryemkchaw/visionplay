@@ -1,9 +1,9 @@
 """Point d'entrée de VisionPlay."""
+from core.app import App
 
 
 def main() -> None:
-    # TODO : Settings.load(), CaptureThread, App(...).run()
-    print("VisionPlay - squelette prêt.")
+    App().run()
 
 
 if __name__ == "__main__":
