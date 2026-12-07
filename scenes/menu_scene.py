@@ -28,7 +28,7 @@ class MenuScene(Scene):
         over = tip is not None and self._button.collidepoint(tip)
         if self._dwell.update(dt, over):
             self.bus.emit(Events.SELECT)
-            self.manager.change("demo")
+            self.manager.change("colors")
 
     def draw(self, screen: pygame.Surface) -> None:
         w, h = screen.get_size()

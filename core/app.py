@@ -12,8 +12,10 @@ from core.events import EventBus
 from core.metrics import Metrics
 from core.scene_manager import SceneManager
 from core.settings import Settings
+from games.colors_game import ColorsGame
 from games.demo_game import DemoGame
 from scenes.calibration_scene import CalibrationScene
+from scenes.difficulty_select_scene import DifficultySelectScene
 from scenes.menu_scene import MenuScene
 from ui.effects import ParticleSystem
 from ui.overlay import draw_text
@@ -56,6 +58,8 @@ class App:
         self.manager = SceneManager(self.bus)
         self.manager.register("menu", lambda: MenuScene(self.settings, self.manager))
         self.manager.register("demo", lambda: DemoGame(self.settings, self.manager))
+        self.manager.register("colors", lambda: ColorsGame(self.settings, self.manager))
+        self.manager.register("difficulty_select", lambda: DifficultySelectScene(self.settings, self.manager))
         self.manager.register(
             "calibration",
             lambda: CalibrationScene(self.settings, self.manager, self._apply_calibration),

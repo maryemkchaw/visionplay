@@ -28,6 +28,7 @@ class Settings:
     volume: float = 0.7            # 0.0 à 1.0
     calm_mode: bool = False        # moins d'effets visuels
     dwell_time: float = 1.2        # secondes de maintien pour sélectionner
+    difficulty_level: str = "medium"  # facile, moyen, difficile ; progresse après une victoire
 
     # Vision
     two_hands: bool = False
@@ -47,6 +48,8 @@ class Settings:
         self.speed_factor = _clamp(float(self.speed_factor), 0.5, 2.0)
         self.dwell_time = _clamp(float(self.dwell_time), 0.5, 3.0)
         self.volume = _clamp(float(self.volume), 0.0, 1.0)
+        if self.difficulty_level not in ("easy", "medium", "hard"):
+            self.difficulty_level = "medium"
         self.sound_on = bool(self.sound_on)
         self.calm_mode = bool(self.calm_mode)
         self.two_hands = bool(self.two_hands)

@@ -16,6 +16,7 @@ class Events:
     COUNTDOWN_TICK = "countdown_tick"
     GO = "go"
     FINISHED = "finished"
+    WIN = "win"
 
 
 class EventBus:
